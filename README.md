@@ -50,8 +50,17 @@ Validation on weeks 136–145 (trained on weeks 1–135), MAE per meal-center-we
 - Missing meal-center weeks may mean "not offered", so averages cover observed weeks only.
 - Outliers were kept (mostly promotion peaks); see `docs/decisions_cleaning.md`.
 
+## Find Skills
+I asked GitHub Copilot to look for ready-made skills that could help with this demand analysis. I did not adopt an off-the-shelf skill unchanged; instead, I wrote two project-specific skills:
+- **Found:** The search informed the workflows needed for this project; no ready-made skill was adopted unchanged.
+- **Used / adapted:** `promo-effect` applies a matched comparison of the same meal in the same center, with paired testing and careful association (not causation) wording.
+- **Used / adapted:** `demand-kpis` defines the project's demand, revenue, discount, promotion-share and meal-volatility metrics.
+- **Not used:** Skills unrelated to these analyses. The tests in `docs/skills_tests.md` also confirm that the promotion skill did not trigger for an unrelated string-reversal request.
+
+The promotion skill was used for the matched promotion analysis. KPI guidance from `demand-kpis` was applied, although Copilot reported that the skill could not be activated in that test. Test details are in [`docs/skills_tests.md`](docs/skills_tests.md).
+
 ## How AI was used
-Claude (Anthropic) helped write the analysis code, the notebook, the report text and the slides. All numbers come from `notebooks/analysis.ipynb`, run on the raw data. Errors found on review were fixed (for example two figure titles that contradicted the numbers). *Edit this section to describe your own use honestly.*
+Claude (Anthropic) helped write the analysis code, notebook, report and slides; I reviewed the notebook's numbers and conclusions. GitHub Copilot helped find relevant skill ideas and test the two project-specific skills against `data/raw/train.csv`. When Copilot made an unrequested Arabic translation in `README.md`, I reverted that edit. All reported values come from [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb), run on the raw CSV files, which were not modified. Findings are observational and are described as associations, not causes.
 
 ## Repository
 `AGENTS.md`, `.github/skills/` (2 skills), `.github/instructions/` (rules), `docs/` (cleaning decisions, skill tests), `notebooks/analysis.ipynb`, `reports/figures/` (10 figures), `reports/forecast_test.csv`. Put the CSV files in `data/raw/` (ignored by git).
